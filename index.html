@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi oficina de agentes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111827;color:#f8fafc;font-family:Arial,sans-serif}
+header{padding:24px 18px;background:#1e293b;border-bottom:3px solid #eab308}
+h1{margin:0;font-size:25px}
+header p{color:#cbd5e1;margin-bottom:0}
+main{max-width:950px;margin:auto;padding:18px}
+.status{background:#263449;border:1px solid #475569;border-radius:12px;padding:14px;margin-bottom:18px}
+.office{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.agent{background:#263449;border:2px solid #475569;border-radius:14px;padding:17px}
+.avatar{font-size:48px;background:#172033;border:2px solid #64748b;border-radius:10px;text-align:center;padding:15px;margin-bottom:12px;image-rendering:pixelated}
+h2{font-size:19px;margin:8px 0}
+.role{color:#cbd5e1;font-size:13px;min-height:36px}
+.state{display:inline-block;background:#475569;padding:6px 9px;border-radius:20px;font-size:12px;margin:8px 0}
+button{border:0;border-radius:8px;padding:12px;background:#eab308;color:#172033;font-weight:bold;width:100%;margin-top:9px;font-size:14px}
+button.secondary{background:#475569;color:white}
+textarea{width:100%;min-height:90px;background:#111827;color:white;border:1px solid #64748b;border-radius:8px;padding:10px;margin-top:8px}
+footer{text-align:center;color:#94a3b8;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🏢 MI OFICINA DE AGENTES</h1>
+<p>Centro de operaciones · Panel personal de inteligencia artificial</p>
+</header>
+<main>
+<div class="status">
+<strong>🟢 Oficina disponible</strong>
+<p>Selecciona un agente, prepara una tarea y envía su instrucción a Claude.</p>
+</div>
+<section class="office">
+<div class="agent">
+<div class="avatar">👨🏻‍💻</div>
+<h2>01 · Operaciones</h2>
+<p class="role">Especialista en almacén, logística, inventarios y KPI.</p>
+<span class="state">⚪ Esperando tarea</span>
+<textarea id="task1" placeholder="Describe qué quieres analizar..."></textarea>
+<button onclick="prepare(1)">Preparar tarea</button>
+<button class="secondary" onclick="copyPrompt(1)">Copiar instrucción</button>
+</div>
+<div class="agent">
+<div class="avatar">👩🏻‍💼</div>
+<h2>02 · Administración</h2>
+<p class="role">Documentación, instrucciones de trabajo e informes.</p>
+<span class="state">⚪ Esperando tarea</span>
+<textarea id="task2" placeholder="Describe qué documento necesitas..."></textarea>
+<button onclick="prepare(2)">Preparar tarea</button>
+<button class="secondary" onclick="copyPrompt(2)">Copiar instrucción</button>
+</div>
+<div class="agent">
+<div class="avatar">🧑🏻‍💻</div>
+<h2>03 · Analista</h2>
+<p class="role">Comparativas, costes, proveedores y toma de decisiones.</p>
+<span class="state">⚪ Esperando tarea</span>
+<textarea id="task3" placeholder="Describe qué datos quieres comparar..."></textarea>
+<button onclick="prepare(3)">Preparar tarea</button>
+<button class="secondary" onclick="copyPrompt(3)">Copiar instrucción</button>
+</div>
+</section>
+<div class="status" style="margin-top:18px">
+<strong>📋 Instrucción preparada</strong>
+<textarea id="output" readonly placeholder="Aquí aparecerá la instrucción del agente seleccionado..."></textarea>
+<button onclick="copyOutput()">Copiar instrucción preparada</button>
+<button class="secondary" onclick="openClaude()">Abrir Claude</button>
+</div>
+</main>
+<footer>Oficina personal · Versión 1.0 · Interfaz local de gestión de tareas</footer>
+<script>
+const roles={
+1:"Eres un especialista sénior en operaciones y logística. Analiza el problema con rigor, identifica riesgos y propone mejoras medibles. No inventes datos. Separa hechos, hipótesis y recomendaciones.",
+2:"Eres un especialista en administración y documentación empresarial. Redacta documentos claros, profesionales y prácticos. No inventes información ni envíes comunicaciones.",
+3:"Eres un analista empresarial. Compara alternativas, costes, plazos y condiciones. Presenta tablas cuando ayuden. Si falta información, indica «No consta»."
+};
+function prepare(n){
+const task=document.getElementById("task"+n).value.trim();
+if(!task){alert("Escribe primero la tarea que quieres realizar.");return;}
+document.getElementById("output").value=roles[n]+"\n\nTAREA:\n"+task+"\n\nEntrega el resultado de forma estructurada y explica cualquier dato que falte.";
+}
+async function copyOutput(){
+const value=document.getElementById("output").value;
+if(!value){alert("Primero prepara una tarea.");return;}
+try{await navigator.clipboard.writeText(value);alert("Instrucción copiada.");}
+catch(e){document.getElementById("output").select();alert("Selecciona y copia el texto.");}
+}
+async function copyPrompt(n){
+prepare(n);
+await copyOutput();
+}
+function openClaude(){
+window.open("https://claude.ai/new","_blank");
+}
+</script>
+</body>
+</html>
