@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centro de Operaciones IA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:20px;background:#1e293b;border-bottom:3px solid #eab308}
+header h1{font-size:22px}
+main{max-width:1000px;margin:auto;padding:16px}
+h2{font-size:19px}
+.panel,.agent,.task{background:#202e43;border:1px solid #43536b;border-radius:12px;padding:14px;margin-bottom:12px}
+.metrics,.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.metric{font-size:25px;color:#facc15;font-weight:bold}
+.agent{text-align:center}
+.avatar{font-size:40px}
+.muted{color:#aab8ca;font-size:13px}
+input,select,textarea,button{font:inherit;padding:11px;border-radius:8px;margin:5px 0}
+input,select,textarea{width:100%;background:#111c2d;color:white;border:1px solid #64748b}
+textarea{min-height:100px}
+button{border:0;background:#eab308;color:#172033;font-weight:bold}
+.secondary{background:#475569;color:white}
+.danger{background:#7f1d1d;color:white}
+.task button{font-size:12px}
+.tag{background:#475569;padding:5px 8px;border-radius:20px;font-size:11px}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
+.task p{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+<h1>🏢 CENTRO DE OPERACIONES IA</h1>
+<p>Oficina virtual · Gestión de agentes y proyectos</p>
+</header>
+<main>
+
+<h2>📊 Panel de control</h2>
+<div class="metrics">
+<div class="panel">Total<div class="metric" id="total">0</div></div>
+<div class="panel">Pendientes<div class="metric" id="pending">0</div></div>
+<div class="panel">En curso<div class="metric" id="working">0</div></div>
+<div class="panel">Completadas<div class="metric" id="done">0</div></div>
+</div>
+
+<h2>👥 Mis agentes</h2>
+<div class="agents">
+<div class="agent"><div class="avatar">👨🏻‍💻</div><b>01 · Operaciones</b><p>Almacén, logística e inventarios</p></div>
+<div class="agent"><div class="avatar">👩🏻‍💼</div><b>02 · Administración</b><p>Documentación y procedimientos</p></div>
+<div class="agent"><div class="avatar">🧑🏻‍💻</div><b>03 · Análisis</b><p>Costes, comparativas y proveedores</p></div>
+</div>
+
+<h2>🧠 Memoria central</h2>
+<div class="panel">
+<p class="muted">Escribe aquí la información que los tres agentes deben conocer antes de realizar sus tareas.</p>
+<textarea id="memory" placeholder="Ejemplo: La empresa prepara pedidos de suministros. Los procedimientos deben ser sencillos. Priorizar seguridad, orden, limpieza y eficiencia..."></textarea>
+<button onclick="saveMemory()">Guardar memoria</button>
+<button class="secondary" onclick="exportData()">Exportar copia de seguridad</button>
+<p id="memoryStatus" class="muted">La memoria todavía no se ha modificado.</p>
+</div>
+
+<h2>➕ Crear una tarea</h2>
+<div class="panel">
+<label>Nombre de la tarea</label>
+<input id="name" placeholder="Nombre de la tarea">
+<label>Agente responsable</label>
+<select id="agent">
+<option value="1">Operaciones</option>
+<option value="2">Administración</option>
+<option value="3">Análisis</option>
+</select>
+<label>Descripción</label>
+<textarea id="description" placeholder="Describe el trabajo que necesitas"></textarea>
+<button onclick="addTask()">Crear tarea</button>
+</div>
+
+<h2>📋 Mis tareas</h2>
+<div id="tasks"></div>
+
+<h2>📝 Resultado del agente</h2>
+<div class="panel">
+<textarea id="result" placeholder="Pega aquí la respuesta de Claude"></textarea>
+<button onclick="saveResult()">Guardar resultado</button>
+<p class="muted">Selecciona primero una tarea.</p>
+</div>
+</main>
+<footer style="text-align:center;padding:20px;color:#94a3b8">
+Oficina IA · Versión 3.0
+</footer>
+
+<script>
+const prompts={
+1:"Eres un experto en operaciones y logística. Propón mejoras prácticas y KPI medibles. No inventes datos.",
+2:"Eres un experto en administración empresarial. Prepara documentos claros y profesionales. No inventes información.",
+3:"Eres un analista empresarial. Compara alternativas, costes y plazos. Señala los datos que falten."
+};
+
+let tasks=[];
+let selected=null;
+let memory="";
+
+try{tasks=JSON.parse(localStorage.getItem("oficina_tareas")||"[]");}catch(e){tasks=[];}
+try{memory=localStorage.getItem("oficina_memoria")||"";}catch(e){memory="";}
+
+document.getElementById("memory").value=memory;
+
+function persist(){
+try{
+localStorage.setItem("oficina_tareas",JSON.stringify(tasks));
+}catch(e){alert("No se pudieron guardar las tareas en este navegador.");}
+}
+
+function saveMemory(){
+memory=document.getElementById("memory").value;
+try{
+localStorage.setItem("oficina_memoria",memory);
+document.getElementById("memoryStatus").textContent="Memoria guardada correctamente.";
+}catch(e){
+alert("No se pudo guardar la memoria. Comprueba el almacenamiento de Safari.");
+}
+}
+
+function addTask(){
+const name=document.getElementById("name").value.trim();
+const description=document.getElementById("description").value.trim();
+if(!name||!description){alert("Completa el nombre y la descripción.");return;}
+tasks.unshift({
+id:Date.now(),
+name,
+description,
+agent:document.getElementById("agent").value,
+status:"Pendiente",
+result:""
+});
+persist();
+document.getElementById("name").value="";
+document.getElementById("description").value="";
+render();
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function render(){
+document.getElementById("total").textContent=tasks.length;
+document.getElementById("pending").textContent=tasks.filter(t=>t.status==="Pendiente").length;
+document.getElementById("working").textContent=tasks.filter(t=>t.status==="En curso").length;
+document.getElementById("done").textContent=tasks.filter(t=>t.status==="Completada").length;
+
+const names={1:"Operaciones",2:"Administración",3:"Análisis"};
+
+document.getElementById("tasks").innerHTML=tasks.map(t=>`
+<div class="task">
+<b>${escapeHTML(t.name)}</b>
+<p class="muted">${names[t.agent]} · ${new Date(t.id).toLocaleString("es-ES")}</p>
+<p>${escapeHTML(t.description)}</p>
+<span class="tag">${escapeHTML(t.status)}</span>
+<div class="actions">
+<button onclick="selectTask(${t.id})">Seleccionar</button>
+<button class="secondary" onclick="sendTask(${t.id})">Preparar y copiar</button>
+<select onchange="changeStatus(${t.id},this.value)">
+${["Pendiente","En curso","Completada"].map(s=>`<option ${t.status===s?"selected":""}>${s}</option>`).join("")}
+</select>
+<button class="danger" onclick="removeTask(${t.id})">Eliminar</button>
+</div>
+${t.result?`<p><b>Resultado guardado:</b><br>${escapeHTML(t.result)}</p>`:""}
+</div>`).join("")||'<p class="muted">Todavía no hay tareas.</p>';
+}
+
+function selectTask(id){
+selected=id;
+const t=tasks.find(x=>x.id===id);
+document.getElementById("result").value=t.result||"";
+alert("Tarea seleccionada: "+t.name);
+}
+
+function changeStatus(id,status){
+const t=tasks.find(x=>x.id===id);
+if(t){t.status=status;persist();render();}
+}
+
+function removeTask(id){
+if(confirm("¿Eliminar esta tarea?")){
+tasks=tasks.filter(t=>t.id!==id);
+if(selected===id)selected=null;
+persist();
+render();
+}
+}
+
+async function sendTask(id){
+const t=tasks.find(x=>x.id===id);
+const currentMemory=document.getElementById("memory").value;
+const instruction=prompts[t.agent]+
+"\n\nMEMORIA CENTRAL DE LA OFICINA:\n"+
+(currentMemory.trim()||"No hay información guardada.")+
+"\n\nTAREA: "+t.name+
+"\n\nDESCRIPCIÓN: "+t.description+
+"\n\nDevuelve un resultado estructurado. Utiliza la memoria como contexto, no inventes datos y señala la información que falte.";
+
+try{
+await navigator.clipboard.writeText(instruction);
+alert("Instrucciones copiadas. Abre Claude y pégalas.");
+}catch(e){
+prompt("Copia estas instrucciones:",instruction);
+}
+
+selected=id;
+t.status="En curso";
+persist();
+render();
+}
+
+function saveResult(){
+if(!selected){alert("Selecciona primero una tarea.");return;}
+const t=tasks.find(x=>x.id===selected);
+if(!t)return;
+t.result=document.getElementById("result").value;
+persist();
+render();
+alert("Resultado guardado.");
+}
+
+function exportData(){
+const data={
+tasks:tasks,
+memory:document.getElementById("memory").value,
+date:new Date().toISOString()
+};
+const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="copia-oficina-ia.json";
+a.click();
+URL.revokeObjectURL(url);
+}
+
+render();
+</script>
+</body>
+</html>
