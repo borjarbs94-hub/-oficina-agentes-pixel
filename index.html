@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS AI | Futuristic Office</title>
+<style>
+:root{
+ --bg:#050914;--panel:#0b1528;--cyan:#45eaff;--blue:#398cff;
+ --purple:#a879ff;--green:#42f5b0;--orange:#ffbd59;--red:#ff5478;
+ --white:#eaf7ff;--muted:#8199b9;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;color:var(--white);font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at 50% 0%,#183b65 0%,#091326 38%,#040812 100%);
+ min-height:100vh;
+}
+header{
+ padding:17px 18px;background:#07101feF;border-bottom:1px solid #244c70;
+ position:sticky;top:0;z-index:10;backdrop-filter:blur(15px);
+}
+.brand{font-size:19px;font-weight:900;letter-spacing:2px;color:white}
+.brand span{color:var(--cyan)}
+.subtitle{font-size:10px;color:#8aa9ca;letter-spacing:2px;margin-top:5px}
+.topright{float:right;color:var(--green);font-size:10px;margin-top:-22px}
+main{max-width:1150px;margin:auto;padding:14px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:8px 0 15px}
+button{
+ border:1px solid #315b83;border-radius:8px;padding:10px 13px;
+ background:linear-gradient(120deg,#12365b,#25204e);
+ color:#eaf7ff;font-weight:bold;font-size:12px;cursor:pointer;
+}
+button:active{transform:scale(.97)}
+button.active{border-color:var(--cyan);box-shadow:0 0 14px #45eaff55}
+button.secondary{background:#15243b}
+button.danger{background:#60243a;border-color:#a74361}
+input,textarea,select{
+ width:100%;padding:11px;margin:6px 0 12px;border:1px solid #315071;
+ border-radius:8px;background:#071326;color:white;font-size:13px;
+}
+textarea{min-height:90px;resize:vertical}
+label{font-size:11px;color:#9bb2d0}
+h2{font-size:16px;letter-spacing:1px;margin:3px 0 14px}
+h3{font-size:13px;margin:5px 0}
+p{line-height:1.5}
+section{scroll-margin-top:90px}
+[hidden]{display:none!important}
+.panel{
+ background:linear-gradient(145deg,#101f37eF,#091426f2);
+ border:1px solid #294969;border-radius:13px;padding:15px;margin-bottom:14px;
+ box-shadow:0 8px 28px #0006,inset 0 0 22px #42caff08;
+}
+.hero{
+ border:1px solid #28618b;border-radius:15px;padding:17px;margin-bottom:15px;
+ background:linear-gradient(110deg,#0b2844,#171c43 65%,#102d48);
+ box-shadow:0 0 30px #238bcb20;
+}
+.hero h2{font-size:19px;color:#fff;margin-bottom:7px}
+.hero p{font-size:12px;color:#a6c1df;margin:0}
+.live{color:var(--green);font-size:10px;letter-spacing:1px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}
+.stat{background:#07162a;border:1px solid #24496b;border-radius:9px;padding:11px}
+.stat strong{display:block;color:var(--cyan);font-size:24px}
+.stat span{font-size:9px;color:#8ea8c7;letter-spacing:1px}
+.office{
+ position:relative;overflow:hidden;padding:15px 11px 20px;
+ border:1px solid #28547b;border-radius:15px;margin-bottom:15px;
+ background:
+ radial-gradient(ellipse at 50% 15%,#1b4e7060,transparent 65%),
+ linear-gradient(180deg,#0a1a31,#07101f);
+}
+.office:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+ background-image:linear-gradient(#3f9bc8 1px,transparent 1px),linear-gradient(90deg,#3f9bc8 1px,transparent 1px);
+ background-size:34px 34px;
+ transform:perspective(350px) rotateX(55deg) scale(1.7);
+ transform-origin:bottom center;
+}
+.officeTitle{position:relative;text-align:center;color:var(--cyan);font-size:11px;letter-spacing:3px;margin:3px 0 15px}
+.officeGrid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.station{
+ min-width:0;position:relative;overflow:hidden;text-align:center;
+ padding:12px 7px 13px;border:1px solid #28567c;border-radius:12px;
+ background:linear-gradient(150deg,#142c49ed,#091426f5);
+ box-shadow:inset 0 0 20px #2b9cd018,0 6px 15px #0007;
+ cursor:pointer;transition:.25s;
+}
+.station:active{transform:scale(.97)}
+.station:after{
+ content:"";position:absolute;left:15%;right:15%;bottom:0;height:2px;
+ background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+ box-shadow:0 0 12px var(--cyan);
+}
+.avatar{
+ font-size:37px;display:inline-block;filter:drop-shadow(0 0 10px #50dfff77);
+ animation:float 3s ease-in-out infinite;
+}
+.station:nth-child(2) .avatar{animation-delay:.5s}
+.station:nth-child(3) .avatar{animation-delay:1s}
+.station:nth-child(4) .avatar{animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.station h3{font-size:11px;letter-spacing:.6px}
+.station p{font-size:10px;color:#91aac8;min-height:35px;margin:5px 0}
+.screen{
+ height:23px;margin:8px 4px 5px;border:1px solid #28719a;border-radius:4px;
+ background:repeating-linear-gradient(90deg,#1d8acb22 0 5px,transparent 5px 9px),#071b31;
+ box-shadow:inset 0 0 12px #38dfff25;
+ position:relative;overflow:hidden;
+}
+.screen:after{content:"";position:absolute;top:0;bottom:0;width:25%;background:#55edff44;filter:blur(8px);animation:scan 3s linear infinite}
+@keyframes scan{from{left:-30%}to{left:110%}}
+.status{font-size:9px;color:var(--green);display:inline-block;padding:5px 7px;border-radius:20px;background:#42f5b014}
+.status.warn{color:var(--orange);background:#ffbd5918}
+.status.alert{color:var(--red);background:#ff54781a}
+.small{font-size:11px;color:var(--muted);line-height:1.5}
+.item{border:1px solid #28435f;border-radius:9px;padding:11px;margin:8px 0;background:#081528}
+.item strong{font-size:13px}
+.item p{font-size:11px;color:#9ab0cb;white-space:pre-wrap}
+.row{display:flex;gap:7px;flex-wrap:wrap}
+.row>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th,td{text-align:left;padding:8px 4px;border-bottom:1px solid #29405d}
+th{color:#8da9ca}
+.alert{padding:10px;margin:7px 0;border-left:3px solid var(--red);background:#ff547814;font-size:11px}
+footer{text-align:center;color:#607b9c;font-size:10px;padding:25px}
+@media(min-width:700px){
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .officeGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .office{padding:22px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">◈ NEXUS <span>AI</span></div>
+ <div class="subtitle">FUTURISTIC OFFICE · INTELLIGENT OPERATIONS</div>
+ <div class="topright">● SISTEMA ACTIVO</div>
+</header>
+<main>
+<nav>
+ <button class="active" onclick="go('inicio',this)">⌂ Oficina</button>
+ <button onclick="go('proyectos',this)">▦ Proyectos</button>
+ <button onclick="go('tareas',this)">◈ Tareas</button>
+ <button onclick="go('stock',this)">▣ Control Stock</button>
+ <button onclick="go('memoria',this)">◉ Memoria</button>
+</nav>
+
+<section id="inicio">
+ <div class="hero">
+  <div class="live">● NEXUS COMMAND CENTER / ONLINE</div>
+  <h2>Centro de Operaciones Inteligentes</h2>
+  <p>Un entorno de trabajo con cuatro agentes especializados y un centro de control común.</p>
+  <div class="stats">
+   <div class="stat"><strong id="npro">0</strong><span>PROYECTOS</span></div>
+   <div class="stat"><strong id="ntar">0</strong><span>TAREAS</span></div>
+   <div class="stat"><strong id="npend">0</strong><span>PENDIENTES</span></div>
+   <div class="stat"><strong id="nres">0</strong><span>RESULTADOS</span></div>
+  </div>
+ </div>
+ <div class="office">
+  <div class="officeTitle">◈ VIRTUAL AGENT FLOOR · PLANTA DE AGENTES ◈</div>
+  <div class="officeGrid">
+   <div class="station" onclick="openAgent('Operaciones')">
+    <div class="avatar">🤖</div><h3>01 · OPERACIONES</h3>
+    <div class="screen"></div>
+    <p>Logística · Almacén · Productividad · KPI</p>
+    <span class="status">● DISPONIBLE</span>
+   </div>
+   <div class="station" onclick="openAgent('Administración')">
+    <div class="avatar">🧑‍💻</div><h3>02 · ADMINISTRACIÓN</h3>
+    <div class="screen"></div>
+    <p>Documentación · Procedimientos · Gestión</p>
+    <span class="status">● DISPONIBLE</span>
+   </div>
+   <div class="station" onclick="openAgent('Análisis')">
+    <div class="avatar">🧠</div><h3>03 · ANÁLISIS</h3>
+    <div class="screen"></div>
+    <p>Costes · Proveedores · Mejoras · Informes</p>
+    <span class="status">● DISPONIBLE</span>
+   </div>
+   <div class="station" onclick="goStock()">
+    <div class="avatar">📦</div><h3>04 · CONTROL DE STOCK</h3>
+    <div class="screen"></div>
+    <p>Nabuteck · Inventario · Previsión · Compras</p>
+    <span class="status warn" id="stockState">● ESPERANDO EXCEL</span>
+   </div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>◈ Actividad del centro de mando</h2>
+  <div id="actividad" class="small">Esperando nuevas tareas.</div>
+ </div>
+ <div class="panel">
+  <h2>◈ Estado de los sistemas</h2>
+  <div class="row">
+   <div class="stat"><strong style="font-size:15px;color:var(--green)">ONLINE</strong><span>OFICINA LOCAL</span></div>
+   <div class="stat"><strong style="font-size:15px;color:var(--cyan)">4</strong><span>AGENTES CONFIGURADOS</span></div>
+  </div>
+  <p class="small">Los agentes preparan instrucciones para Claude. No ejecutan procesos autónomos en segundo plano.</p>
+ </div>
+</section>
+
+<section id="proyectos" hidden>
+ <div class="panel">
+  <h2>◈ Gestión de proyectos</h2>
+  <label>Nombre del proyecto</label><input id="pnombre" placeholder="Nombre del proyecto">
+  <label>Objetivo</label><textarea id="pobjetivo" placeholder="Objetivo del proyecto"></textarea>
+  <button onclick="addProject()">＋ Crear proyecto</button>
+ </div>
+ <div class="panel"><h2>Proyectos registrados</h2><div id="listaPro"></div></div>
+</section>
+
+<section id="tareas" hidden>
+ <div class="panel">
+  <h2>◈ Asignación de tareas</h2>
+  <label>Proyecto</label><select id="tpro"></select>
+  <label>Agente responsable</label>
+  <select id="tagente">
+   <option>Operaciones</option><option>Administración</option><option>Análisis</option><option>Control de Stock</option>
+  </select>
+  <label>Nombre de la tarea</label><input id="tnombre" placeholder="Nombre">
+  <label>Instrucciones</label><textarea id="tdesc" placeholder="Describe el trabajo que debe realizar"></textarea>
+  <button onclick="addTask()">＋ Crear tarea</button>
+ </div>
+ <div class="panel"><h2>◈ Tareas y resultados</h2><div id="listaTar"></div></div>
+</section>
+
+<section id="stock" hidden>
+ <div class="hero">
+  <div class="live">● AGENT 04 / NABUTECK ERP</div>
+  <h2>Control inteligente de inventario</h2>
+  <p>Existencias · Stock mínimo · Previsión mensual · Pedidos de compra</p>
+ </div>
+ <div class="panel">
+  <h2>▣ Entrada de datos ERP</h2>
+  <p class="small">Carga un Excel exportado de Nabuteck. El archivo debe incluir stock actual, stock mínimo, previsión mensual de ventas y pedidos de compra pendientes.</p>
+  <label>Seleccionar Excel o CSV</label>
+  <input type="file" id="stockFile" accept=".xlsx,.xls,.csv">
+  <button onclick="analizarStock()">Analizar inventario</button>
+  <div id="stockInfo" class="small">Esperando archivo.</div>
+ </div>
+ <div class="panel">
+  <h2>◈ Diagnóstico de inventario</h2>
+  <div id="stockResultados" class="small">Sin análisis todavía.</div>
+ </div>
+ <div class="panel">
+  <h2>◈ Informe inteligente</h2>
+  <p class="small">Prepara las instrucciones para que Claude realice el análisis completo y recomiende acciones de reposición.</p>
+  <button onclick="promptStock()">Generar informe para Claude</button>
+  <textarea id="stockPrompt" placeholder="Aquí aparecerán las instrucciones"></textarea>
+  <button class="secondary" onclick="copyText('stockPrompt')">Copiar instrucciones</button>
+ </div>
+ <div class="panel">
+  <h2>◈ Sistema de notificaciones</h2>
+  <label>Correo destinatario</label><input id="emailDestino" type="email" placeholder="correo@empresa.com">
+  <button onclick="prepararEmail()">Preparar aviso de stock</button>
+  <textarea id="emailTexto" placeholder="Contenido del aviso"></textarea>
+  <button class="secondary" onclick="copyText('emailTexto')">Copiar aviso</button>
+  <p class="small">El envío automático y periódico se configurará mediante una integración segura posterior.</p>
+ </div>
+</section>
+
+<section id="memoria" hidden>
+ <div class="panel">
+  <h2>◈ Memoria central de NEXUS</h2>
+  <p class="small">Contexto e instrucciones comunes para todos los agentes.</p>
+  <textarea id="memoria" placeholder="Información general de la empresa y criterios de trabajo"></textarea>
+  <button onclick="saveMemory()">Guardar memoria</button>
+ </div>
+ <div class="panel">
+  <h2>◈ Copia de seguridad</h2>
+  <button onclick="exportData()">Exportar copia JSON</button>
+  <label>Restaurar copia JSON</label><input type="file" id="backupFile" accept=".json">
+  <button class="secondary" onclick="importData()">Importar copia</button>
+ </div>
+</section>
+</main>
+<footer>NEXUS AI · FUTURISTIC OFFICE V6 · SISTEMA DE GESTIÓN ASISTIDA</footer>
+
+<script>
+const KEYT='oficina_tareas',KEYP='oficina_proyectos',KEYM='oficina_memoria';
+let tasks=JSON.parse(localStorage.getItem(KEYT)||'[]');
+let projects=JSON.parse(localStorage.getItem(KEYP)||'[]');
+let memory=localStorage.getItem(KEYM)||'';
+let stockRows=[],stockHeaders=[],stockSummary='';
+
+function save(){
+ localStorage.setItem(KEYT,JSON.stringify(tasks));
+ localStorage.setItem(KEYP,JSON.stringify(projects));
+ localStorage.setItem(KEYM,memory);render();
+}
+function go(id,btn){
+ document.querySelectorAll('main section').forEach(s=>s.hidden=true);
+ document.getElementById(id).hidden=false;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ window.scrollTo(0,0);
+}
+function navTo(id){
+ let buttons=document.querySelectorAll('nav button');
+ let map={inicio:0,proyectos:1,tareas:2,stock:3,memoria:4};
+ go(id,buttons[map[id]]);
+}
+function openAgent(agent){
+ navTo('tareas');
+ document.getElementById('tagente').value=agent;
+}
+function goStock(){navTo('stock')}
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function addProject(){
+ let name=document.getElementById('pnombre').value.trim();
+ let objective=document.getElementById('pobjetivo').value.trim();
+ if(!name)return alert('Escribe un nombre de proyecto');
+ projects.push({id:String(Date.now()),name,objective});
+ document.getElementById('pnombre').value='';
+ document.getElementById('pobjetivo').value='';save();
+}
+function addTask(){
+ let projectId=document.getElementById('tpro').value;
+ let name=document.getElementById('tnombre').value.trim();
+ let desc=document.getElementById('tdesc').value.trim();
+ if(!projectId)return alert('Primero crea un proyecto');
+ if(!name||!desc)return alert('Completa nombre e instrucciones');
+ tasks.push({id:String(Date.now()),projectId,agent:document.getElementById('tagente').value,name,description:desc,status:'Pendiente',result:'',date:new Date().toLocaleDateString('es-ES')});
+ document.getElementById('tnombre').value='';
+ document.getElementById('tdesc').value='';save();
+}
+function projectName(id){return projects.find(p=>String(p.id)===String(id))?.name||'Tareas anteriores'}
+function buildPrompt(t){
+ return `Actúa como agente especializado de ${t.agent}.\nProyecto: ${projectName(t.projectId)}\nTarea: ${t.name}\nInstrucciones: ${t.description}\nMemoria central:\n${memory||'Sin instrucciones adicionales'}\n\nTrabaja con rigor. No inventes datos. Explica supuestos, conclusiones y acciones recomendadas.`;
+}
+function sendPrompt(id){
+ let t=tasks.find(x=>String(x.id)===String(id));if(!t)return;
+ copyString(buildPrompt(t));t.status='En trabajo';save();
+}
+function saveResult(id){
+ let t=tasks.find(x=>String(x.id)===String(id));if(!t)return;
+ t.result=document.getElementById('result'+id).value;
+ t.status=t.result.trim()?'Completada':'Pendiente';save();
+}
+function changeStatus(id,value){let t=tasks.find(x=>String(x.id)===String(id));if(t){t.status=value;save()}}
+function delTask(id){
+ if(confirm('¿Eliminar esta tarea?')){tasks=tasks.filter(x=>String(x.id)!==String(id));save()}
+}
+function reportProject(id){
+ let p=projects.find(x=>String(x.id)===String(id));
+ let ts=tasks.filter(t=>String(t.projectId)===String(id));
+ let prompt=`Elabora un informe consolidado del proyecto ${p.name}.\nObjetivo: ${p.objective}\nMemoria: ${memory}\n`;
+ prompt+=ts.map(t=>`\nTAREA: ${t.name}\nAGENTE: ${t.agent}\nINSTRUCCIONES: ${t.description}\nRESULTADO: ${t.result||'Sin resultado'}\nESTADO: ${t.status}`).join('\n');
+ prompt+='\nIdentifica conclusiones, contradicciones, riesgos y plan de acción. No inventes datos.';
+ copyString(prompt);
+}
+function delProject(id){
+ if(tasks.some(t=>String(t.projectId)===String(id)))return alert('El proyecto tiene tareas. Elimínalas primero.');
+ if(confirm('¿Eliminar proyecto?')){projects=projects.filter(p=>String(p.id)!==String(id));save()}
+}
+function saveMemory(){
+ memory=document.getElementById('memoria').value;save();alert('Memoria guardada.');
+}
+function render(){
+ document.getElementById('npro').textContent=projects.length;
+ document.getElementById('ntar').textContent=tasks.length;
+ document.getElementById('npend').textContent=tasks.filter(t=>t.status!=='Completada').length;
+ document.getElementById('nres').textContent=tasks.filter(t=>t.result&&t.result.trim()).length;
+ document.getElementById('memoria').value=memory;
+ document.getElementById('tpro').innerHTML=projects.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+ document.getElementById('listaPro').innerHTML=projects.map(p=>`<div class="item"><strong>${esc(p.name)}</strong><p>${esc(p.objective)}</p><button onclick="reportProject('${esc(p.id)}')">Informe consolidado</button><button class="danger" onclick="delProject('${esc(p.id)}')">Eliminar</button></div>`).join('')||'No hay proyectos.';
+ document.getElementById('listaTar').innerHTML=tasks.slice().reverse().map(t=>`<div class="item"><strong>${esc(t.name)}</strong><p>${esc(projectName(t.projectId))} · ${esc(t.agent)} · ${esc(t.date||'')}</p><label>Estado</label><select onchange="changeStatus('${esc(t.id)}',this.value)">${['Pendiente','En trabajo','Completada'].map(s=>`<option ${t.status===s?'selected':''}>${s}</option>`).join('')}</select><p>${esc(t.description)}</p><button onclick="sendPrompt('${esc(t.id)}')">Preparar instrucciones para Claude</button><label>Resultado de Claude</label><textarea id="result${esc(t.id)}" placeholder="Pega aquí la respuesta de Claude">${esc(t.result)}</textarea><button onclick="saveResult('${esc(t.id)}')">Guardar resultado</button><button class="danger" onclick="delTask('${esc(t.id)}')">Eliminar tarea</button></div>`).join('')||'No hay tareas.';
+ document.getElementById('actividad').textContent=tasks.length?tasks.slice(-5).reverse().map(t=>t.agent+' · '+t.name+' · '+t.status).join(' | '):'Esperando nuevas tareas.';
+}
+function copyString(s){
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(s).then(()=>alert('Copiado. Pégalo en Claude.')).catch(()=>prompt('Copia el texto:',s));
+ else prompt('Copia el texto:',s);
+}
+function copyText(id){copyString(document.getElementById(id).value)}
+function exportData(){
+ let data={tasks,projects,memory,version:'V6'};
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nexus-copia-seguridad.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function importData(){
+ let f=document.getElementById('backupFile').files[0];if(!f)return alert('Selecciona un JSON');
+ let r=new FileReader();r.onload=()=>{
+ try{let d=JSON.parse(r.result);if(!Array.isArray(d.tasks)||!Array.isArray(d.projects))throw Error();
+ tasks=d.tasks;projects=d.projects;memory=d.memory||'';save();alert('Copia restaurada.');
+ }catch(e){alert('El archivo no parece una copia válida.')}
+ };r.readAsText(f);
+}
+
+/* Lector Excel */
+function loadXLSX(callback){
+ if(window.XLSX)return callback();
+ let s=document.createElement('script');
+ s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+ s.onload=callback;s.onerror=()=>alert('No se pudo cargar el lector Excel. Comprueba internet.');
+ document.head.appendChild(s);
+}
+function analizarStock(){
+ let f=document.getElementById('stockFile').files[0];
+ if(!f)return alert('Selecciona primero un Excel o CSV');
+ loadXLSX(()=>{
+ let reader=new FileReader();
+ reader.onload=e=>{
+ try{
+ let wb=XLSX.read(e.target.result,{type:'array'});
+ let sheet=wb.Sheets[wb.SheetNames[0]];
+ stockRows=XLSX.utils.sheet_to_json(sheet,{defval:''});
+ if(!stockRows.length)throw Error('El archivo está vacío');
+ stockHeaders=Object.keys(stockRows[0]);showStock();
+ }catch(err){alert('No se pudo leer: '+err.message)}
+ };
+ reader.readAsArrayBuffer(f);
+ });
+}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
+function findCol(keys,terms){return keys.find(k=>terms.some(t=>norm(k).includes(norm(t))))}
+function num(v){
+ if(typeof v==='number')return v;
+ let s=String(v??'').trim().replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');
+ let n=Number(s);return Number.isFinite(n)?n:0;
+}
+function showStock(){
+ let keys=stockHeaders;
+ let code=findCol(keys,['referencia','codigo','articulo','sku']);
+ let desc=findCol(keys,['descripcion','nombre']);
+ let actual=findCol(keys,['stockactual','existencias','stock']);
+ let min=findCol(keys,['stockminimo','minimo','stockmin']);
+ let sales=findCol(keys,['previsionventa','ventasprevistas','previsionmensual','ventamensual']);
+ let purchase=findCol(keys,['pedidocompra','comprapendiente','pendienterecibir','pedido']);
+ if(!actual||!min||!sales||!purchase){
+ document.getElementById('stockInfo').innerHTML='<div class="alert">No identifico todas las columnas. Columnas encontradas: '+keys.map(esc).join(', ')+'. Se necesitan stock actual, mínimo, previsión mensual y pedido pendiente.</div>';
+ return;
+ }
+ let critical=0,risk=0,normal=0;
+ let rows=stockRows.map(r=>{
+ let a=num(r[actual]),m=num(r[min]),v=num(r[sales]),p=num(r[purchase]);
+ let projected=a+p,coverage=v>0?projected/v:Infinity;
+ let status=projected<m?'CRÍTICO':projected<m+v?'RIESGO':'CORRECTO';
+ if(status==='CRÍTICO')critical++;else if(status==='RIESGO')risk++;else normal++;
+ return {code:r[code]||'',desc:r[desc]||'',a,m,v,p,projected,coverage,status};
+ });
+ stockSummary=rows.map(r=>`${r.code} ${r.desc}: stock actual ${r.a}, mínimo ${r.m}, previsión mensual ${r.v}, compra pendiente ${r.p}, stock proyectado ${r.projected}, cobertura ${Number.isFinite(r.coverage)?r.coverage.toFixed(2)+' meses':'sin previsión'}, estado ${r.status}`).join('\n');
+ document.getElementById('stockInfo').innerHTML=`${rows.length} referencias · <span style="color:var(--red)">Críticas: ${critical}</span> · <span style="color:var(--orange)">Riesgo: ${risk}</span> · <span style="color:var(--green)">Correctas: ${normal}</span>`;
+ document.getElementById('stockResultados').innerHTML='<table><thead><tr><th>Artículo</th><th>Stock</th><th>Mín.</th><th>Compra</th><th>Cobertura</th><th>Estado</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${esc(r.code||r.desc)}</td><td>${r.a}</td><td>${r.m}</td><td>${r.p}</td><td>${Number.isFinite(r.coverage)?r.coverage.toFixed(1)+' m':'—'}</td><td>${r.status}</td></tr>`).join('')+'</tbody></table>';
+ document.getElementById('stockState').textContent='● EXCEL ANALIZADO';
+ document.getElementById('stockState').className=critical?'status alert':'status';
+}
+function promptStock(){
+ if(!stockSummary)return alert('Analiza primero un Excel');
+ document.getElementById('stockPrompt').value=`Actúa como responsable experto de planificación de inventario y aprovisionamiento.\nLa previsión de ventas es MENSUAL.\n\nDATOS DE NABUTECK:\n${stockSummary}\n\nAnaliza:\n1. Artículos por debajo del mínimo.\n2. Cobertura mensual considerando pedidos pendientes.\n3. Riesgo de rotura de stock.\n4. Necesidades y cantidades recomendadas de reposición.\n5. Prioridad de actuación y justificación.\n6. Posibles datos ambiguos o incompletos.\nNo inventes plazos de entrega, costes ni cantidades. Distingue stock físico y stock proyectado.`;
+ alert('Informe preparado. Cópialo y pégalo en Claude.');
+}
+function prepararEmail(){
+ if(!stockSummary)return alert('Analiza primero un Excel');
+ let email=document.getElementById('emailDestino').value;
+ document.getElementById('emailTexto').value=`Para: ${email||'[destinatario]'}\nAsunto: Alertas de inventario – Nabuteck\n\nResumen de revisión de existencias y previsión mensual:\n\n${stockSummary}\n\nRevisar referencias críticas y en riesgo antes de emitir pedidos de compra.`;
+}
+render();
+</script>
+</body>
+</html>
