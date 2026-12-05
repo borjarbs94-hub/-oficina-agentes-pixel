@@ -1,0 +1,344 @@
+<!DOCTYPE html> <html lang="es"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>NEXUS AI | Futuristic Office V7.1</title> <style> :root{--bg:#050914;--panel:#0b1528;--cyan:#45eaff;--blue:#398cff;--purple:#a879ff;--green:#42f5b0;--orange:#ffbd59;--red:#ff5478;--white:#eaf7ff;--muted:#8199b9} *{box-sizing:border-box}body{margin:0;color:var(--white);font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#183b65 0%,#091326 38%,#040812 100%);min-height:100vh} header{padding:17px 18px;background:#07101fef;border-bottom:1px solid #244c70;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)} .brand{font-size:19px;font-weight:900;letter-spacing:2px;color:white}.brand span{color:var(--cyan)}.subtitle{font-size:10px;color:#8aa9ca;letter-spacing:2px;margin-top:5px}.topright{float:right;color:var(--green);font-size:10px;margin-top:-22px} main{max-width:1150px;margin:auto;padding:14px}nav{display:flex;gap:7px;overflow-x:auto;padding:8px 0 15px} button{border:1px solid #315b83;border-radius:8px;padding:10px 13px;background:linear-gradient(120deg,#12365b,#25204e);color:#eaf7ff;font-weight:bold;font-size:12px;cursor:pointer;margin:3px} button:active{transform:scale(.97)}button.active{border-color:var(--cyan);box-shadow:0 0 14px #45eaff55}button.secondary{background:#15243b}button.danger{background:#60243a;border-color:#a74361} input,textarea,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #315071;border-radius:8px;background:#071326;color:white;font-size:13px}input[type=file]{font-size:11px}textarea{min-height:90px;resize:vertical}label{font-size:11px;color:#9bb2d0} h2{font-size:16px;letter-spacing:1px;margin:3px 0 14px}h3{font-size:13px;margin:5px 0}p{line-height:1.5}section{scroll-margin-top:90px}[hidden]{display:none!important} .panel{background:linear-gradient(145deg,#101f37ef,#091426f2);border:1px solid #294969;border-radius:13px;padding:15px;margin-bottom:14px;box-shadow:0 8px 28px #0006,inset 0 0 22px #42caff08} .hero{border:1px solid #28618b;border-radius:15px;padding:17px;margin-bottom:15px;background:linear-gradient(110deg,#0b2844,#171c43 65%,#102d48);box-shadow:0 0 30px #238bcb20}.hero h2{font-size:19px;color:#fff;margin-bottom:7px}.hero p{font-size:12px;color:#a6c1df;margin:0}.live{color:var(--green);font-size:10px;letter-spacing:1px} .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}.stat{background:#07162a;border:1px solid #24496b;border-radius:9px;padding:11px}.stat strong{display:block;color:var(--cyan);font-size:24px}.stat span{font-size:9px;color:#8ea8c7;letter-spacing:1px} .office{position:relative;overflow:hidden;padding:15px 11px 20px;border:1px solid #28547b;border-radius:15px;margin-bottom:15px;background:radial-gradient(ellipse at 50% 15%,#1b4e7060,transparent 65%),linear-gradient(180deg,#0a1a31,#07101f)} .office:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(#3f9bc8 1px,transparent 1px),linear-gradient(90deg,#3f9bc8 1px,transparent 1px);background-size:34px 34px;transform:perspective(350px) rotateX(55deg) scale(1.7);transform-origin:bottom center} .officeTitle{position:relative;text-align:center;color:var(--cyan);font-size:11px;letter-spacing:3px;margin:3px 0 15px}.officeGrid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .station{min-width:0;position:relative;overflow:hidden;text-align:center;padding:12px 7px 13px;border:1px solid #28567c;border-radius:12px;background:linear-gradient(150deg,#142c49ed,#091426f5);box-shadow:inset 0 0 20px #2b9cd018,0 6px 15px #0007;cursor:pointer;transition:.25s}.station:active{transform:scale(.97)} .station:after{content:"";position:absolute;left:15%;right:15%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 12px var(--cyan)} .avatar{font-size:37px;display:inline-block;filter:drop-shadow(0 0 10px #50dfff77);animation:float 3s ease-in-out infinite}.station:nth-child(2) .avatar{animation-delay:.5s}.station:nth-child(3) .avatar{animation-delay:1s}.station:nth-child(4) .avatar{animation-delay:1.5s} @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}.station h3{font-size:11px;letter-spacing:.6px}.station p{font-size:10px;color:#91aac8;min-height:35px;margin:5px 0} .screen{height:23px;margin:8px 4px 5px;border:1px solid #28719a;border-radius:4px;background:repeating-linear-gradient(90deg,#1d8acb22 0 5px,transparent 5px 9px),#071b31;box-shadow:inset 0 0 12px #38dfff25;position:relative;overflow:hidden} .screen:after{content:"";position:absolute;top:0;bottom:0;width:25%;background:#55edff44;filter:blur(8px);animation:scan 3s linear infinite}@keyframes scan{from{left:-30%}to{left:110%}} .status{font-size:9px;color:var(--green);display:inline-block;padding:5px 7px;border-radius:20px;background:#42f5b014}.status.warn{color:var(--orange);background:#ffbd5918}.status.alert{color:var(--red);background:#ff54781a} .small{font-size:11px;color:var(--muted);line-height:1.5}.item{border:1px solid #28435f;border-radius:9px;padding:11px;margin:8px 0;background:#081528}.item strong{font-size:13px}.item p{font-size:11px;color:#9ab0cb;white-space:pre-wrap} .row{display:flex;gap:7px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}table{width:100%;border-collapse:collapse;font-size:10px;min-width:560px}th,td{text-align:left;padding:8px 4px;border-bottom:1px solid #29405d}th{color:#8da9ca}.tableWrap{overflow-x:auto}.alert{padding:10px;margin:7px 0;border-left:3px solid var(--red);background:#ff547814;font-size:11px}.notice{padding:10px;margin:7px 0;border-left:3px solid var(--cyan);background:#45eaff10;font-size:11px} .uploadBox{border:1px solid #315b83;border-radius:12px;padding:13px;margin:10px 0;background:#071326}.uploadBox h3{color:var(--cyan)}.uploadBox.sales h3{color:var(--purple)} footer{text-align:center;color:#607b9c;font-size:10px;padding:25px} @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.officeGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.office{padding:22px}} @media print{body{background:white;color:#111}header,nav,footer,button,input,select,textarea,.noPrint{display:none!important}main{max-width:none;padding:0}.panel,.hero{background:white;color:#111;box-shadow:none;border:1px solid #aaa}.small{color:#333}th,td{color:#111;border-color:#ccc}table{min-width:0;font-size:9px}} </style> </head> <body> <header><div class="brand">◈ NEXUS <span>AI</span></div><div class="subtitle">FUTURISTIC OFFICE · INTELLIGENT OPERATIONS</div><div class="topright">● SISTEMA ACTIVO</div></header> <main> <nav> <button class="active" onclick="go('inicio',this)">⌂ Oficina</button><button onclick="go('proyectos',this)">▦ Proyectos</button><button onclick="go('tareas',this)">◈ Tareas</button><button onclick="go('stock',this)">▣ Control Stock</button><button onclick="go('memoria',this)">◉ Memoria</button> </nav> <section id="inicio"> <div class="hero"><div class="live">● NEXUS COMMAND CENTER / ONLINE</div><h2>Centro de Operaciones Inteligentes</h2><p>Un entorno de trabajo con cuatro agentes especializados y un centro de control común.</p> <div class="stats"><div class="stat"><strong id="npro">0</strong><span>PROYECTOS</span></div><div class="stat"><strong id="ntar">0</strong><span>TAREAS</span></div><div class="stat"><strong id="npend">0</strong><span>PENDIENTES</span></div><div class="stat"><strong id="nres">0</strong><span>RESULTADOS</span></div></div></div> <div class="office"><div class="officeTitle">◈ VIRTUAL AGENT FLOOR · PLANTA DE AGENTES ◈</div><div class="officeGrid"> <div class="station" onclick="openAgent('Operaciones')"><div class="avatar">🤖</div><h3>01 · OPERACIONES</h3><div class="screen"></div><p>Logística · Almacén · Productividad · KPI</p><span class="status">● DISPONIBLE</span></div> <div class="station" onclick="openAgent('Administración')"><div class="avatar">🧑‍💻</div><h3>02 · ADMINISTRACIÓN</h3><div class="screen"></div><p>Documentación · Procedimientos · Gestión</p><span class="status">● DISPONIBLE</span></div> <div class="station" onclick="openAgent('Análisis')"><div class="avatar">🧠</div><h3>03 · ANÁLISIS</h3><div class="screen"></div><p>Costes · Proveedores · Mejoras · Informes</p><span class="status">● DISPONIBLE</span></div> <div class="station" onclick="goStock()"><div class="avatar">📦</div><h3>04 · CONTROL DE STOCK</h3><div class="screen"></div><p>Nabuteck · Inventario · Previsión · Compras</p><span class="status warn" id="stockState">● ESPERANDO EXCEL</span></div> </div></div> <div class="panel"><h2>◈ Actividad del centro de mando</h2><div id="actividad" class="small">Esperando nuevas tareas.</div></div> <div class="panel"><h2>◈ Estado de los sistemas</h2><div class="row"><div class="stat"><strong style="font-size:15px;color:var(--green)">ONLINE</strong><span>OFICINA LOCAL</span></div><div class="stat"><strong style="font-size:15px;color:var(--cyan)">4</strong><span>AGENTES CONFIGURADOS</span></div></div><p class="small">Los agentes preparan instrucciones para Claude. No ejecutan procesos autónomos en segundo plano.</p></div> </section> <section id="proyectos" hidden><div class="panel"><h2>◈ Gestión de proyectos</h2><label>Nombre del proyecto</label><input id="pnombre" placeholder="Nombre del proyecto"><label>Objetivo</label><textarea id="pobjetivo" placeholder="Objetivo del proyecto"></textarea><button onclick="addProject()">＋ Crear proyecto</button></div><div class="panel"><h2>Proyectos registrados</h2><div id="listaPro"></div></div></section> <section id="tareas" hidden><div class="panel"><h2>◈ Asignación de tareas</h2><label>Proyecto</label><select id="tpro"></select><label>Agente responsable</label><select id="tagente"><option>Operaciones</option><option>Administración</option><option>Análisis</option><option>Control de Stock</option></select><label>Nombre de la tarea</label><input id="tnombre" placeholder="Nombre"><label>Instrucciones</label><textarea id="tdesc" placeholder="Describe el trabajo que debe realizar"></textarea><button onclick="addTask()">＋ Crear tarea</button></div><div class="panel"><h2>◈ Tareas y resultados</h2><div id="listaTar"></div></div></section> <section id="stock" hidden> <div class="hero"><div class="live">● AGENT 04 / NABUTECK ERP</div><h2>Control inteligente de inventario</h2><p>Cruce de stock · Ventas históricas · Cobertura · Previsión · Compras</p></div> <div class="panel"> <h2>▣ 1. Archivo de stocks</h2><div class="uploadBox"><h3>ARCHIVO MAESTRO DE STOCK</h3><p class="small">Debe contener código de artículo, stock actual, stock mínimo, previsión semanal de ventas (solo dato de referencia, no se extrapola) y cantidad pendiente de recibir en pedidos de compra.</p><label>Seleccionar archivo de stocks (.xlsx, .xls o .csv)</label><input type="file" id="stockFile" accept=".xlsx,.xls,.csv"><div id="stockFileInfo" class="small">Ningún archivo cargado.</div></div> <h2>▣ 2. Archivo de ventas</h2><div class="uploadBox sales"><h3>HISTÓRICO DE VENTAS POR LÍNEA</h3><p class="small">Una fila por operación o línea de venta. Se necesita código de artículo, fecha de venta y unidades vendidas. Puede haber varias filas para el mismo artículo.</p><label>Seleccionar archivo de ventas (.xlsx, .xls o .csv)</label><input type="file" id="salesFile" accept=".xlsx,.xls,.csv"><div id="salesFileInfo" class="small">Ningún archivo cargado.</div></div> <div class="notice">Los archivos se procesan en este navegador. No se envían automáticamente a ningún servidor. Utiliza archivos anonimizados y evita incluir datos confidenciales.</div> </div> <div class="panel"><h2>◈ 3. Periodo de ventas</h2><label>Selección rápida</label><select id="periodQuick" onchange="quickPeriodChanged()"><option value="1">Último mes</option><option value="3" selected>Últimos 3 meses</option><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="custom">Periodo personalizado</option></select><div class="row"><div><label>Fecha de inicio</label><input type="date" id="dateStart"></div><div><label>Fecha de fin</label><input type="date" id="dateEnd"></div></div><p class="small">Por defecto se analizan los últimos 3 meses. Puedes elegir 1, 6 o 12 meses o indicar fechas personalizadas. El análisis utiliza las fechas indicadas.</p><button onclick="analizarCruce()">Analizar y cruzar los dos archivos</button><div id="stockInfo" class="small">Esperando los dos archivos.</div></div> <div class="panel"><h2>◈ 4. Diagnóstico de inventario</h2><div id="stockResultados" class="small">Carga ambos archivos y ejecuta el análisis.</div></div> <div class="panel"><h2>◈ 5. Ranking de ventas</h2><div id="rankingResultados" class="small">El ranking aparecerá después del análisis.</div></div> <div class="panel"><h2>◈ 6. Informe inteligente para Claude</h2><p class="small">Genera un análisis detallado con alertas, medias semanales y mensuales, tendencia histórica, cobertura y recomendaciones de reposición. La previsión semanal del maestro se conserva solo como referencia.</p><button onclick="promptStock()">Generar informe para Claude</button><textarea id="stockPrompt" placeholder="Aquí aparecerán las instrucciones con los resultados agregados"></textarea><button class="secondary" onclick="copyText('stockPrompt')">Copiar instrucciones</button></div> <div class="panel"><h2>◈ 7. Exportar resultados</h2><button onclick="exportStockExcel()">Descargar informe Excel</button><button onclick="printStockReport()">Imprimir / Guardar informe PDF</button><p class="small">En iPhone, para guardar en PDF: pulsa Imprimir / Guardar informe PDF y, en la vista de impresión, abre las opciones de compartir o guardar en Archivos.</p></div> <div class="panel"><h2>◈ Sistema de notificaciones</h2><label>Correo destinatario</label><input id="emailDestino" type="email" placeholder="correo@empresa.com"><button onclick="prepararEmail()">Preparar aviso de stock</button><textarea id="emailTexto" placeholder="Contenido del aviso"></textarea><button class="secondary" onclick="copyText('emailTexto')">Copiar aviso</button><p class="small">Esta función prepara el contenido del aviso; todavía no envía correos automáticamente ni consulta Nabuteck en segundo plano.</p></div> </section> <section id="memoria" hidden><div class="panel"><h2>◈ Memoria central de NEXUS</h2><p class="small">Contexto e instrucciones comunes para todos los agentes.</p><textarea id="memoria" placeholder="Información general de la empresa y criterios de trabajo"></textarea><button onclick="saveMemory()">Guardar memoria</button></div><div class="panel"><h2>◈ Copia de seguridad</h2><button onclick="exportData()">Exportar copia JSON</button><label>Restaurar copia JSON</label><input type="file" id="backupFile" accept=".json"><button class="secondary" onclick="importData()">Importar copia</button></div></section> </main><footer>NEXUS AI · FUTURISTIC OFFICE V7.1 · SISTEMA DE GESTIÓN ASISTIDA</footer> <script> const KEYT='oficina_tareas',KEYP='oficina_proyectos',KEYM='oficina_memoria'; let tasks=JSON.parse(localStorage.getItem(KEYT)||'[]'),projects=JSON.parse(localStorage.getItem(KEYP)||'[]'),memory=localStorage.getItem(KEYM)||''; let stockRows=[],salesRows=[],analysisRows=[],stockSummary='',salesPeriod={start:'',end:''},stockHeaders=[],salesHeaders=[],analysisMeta={}; function save(){localStorage.setItem(KEYT,JSON.stringify(tasks));localStorage.setItem(KEYP,JSON.stringify(projects));localStorage.setItem(KEYM,memory);render()} function go(id,btn){document.querySelectorAll('main section').forEach(s=>s.hidden=true);document.getElementById(id).hidden=false;document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)} function navTo(id){let b=document.querySelectorAll('nav button'),m={inicio:0,proyectos:1,tareas:2,stock:3,memoria:4};go(id,b[m[id]])} function openAgent(agent){navTo('tareas');document.getElementById('tagente').value=agent}function goStock(){navTo('stock')} function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))} function addProject(){let name=document.getElementById('pnombre').value.trim(),objective=document.getElementById('pobjetivo').value.trim();if(!name)return alert('Escribe un nombre de proyecto');projects.push({id:String(Date.now()),name,objective});document.getElementById('pnombre').value='';document.getElementById('pobjetivo').value='';save()} function addTask(){let projectId=document.getElementById('tpro').value,name=document.getElementById('tnombre').value.trim(),desc=document.getElementById('tdesc').value.trim();if(!projectId)return alert('Primero crea un proyecto');if(!name||!desc)return alert('Completa nombre e instrucciones');tasks.push({id:String(Date.now()),projectId,agent:document.getElementById('tagente').value,name,description:desc,status:'Pendiente',result:'',date:new Date().toLocaleDateString('es-ES')});document.getElementById('tnombre').value='';document.getElementById('tdesc').value='';save()} function projectName(id){return projects.find(p=>String(p.id)===String(id))?.name||'Tareas anteriores'} function buildPrompt(t){return `Actúa como agente especializado de ${t.agent}.\nProyecto: ${projectName(t.projectId)}\nTarea: ${t.name}\nInstrucciones: ${t.description}\nMemoria central:\n${memory||'Sin instrucciones adicionales'}\n\nTrabaja con rigor. No inventes datos. Explica supuestos, conclusiones y acciones recomendadas.`} function sendPrompt(id){let t=tasks.find(x=>String(x.id)===String(id));if(!t)return;copyString(buildPrompt(t));t.status='En trabajo';save()} function saveResult(id){let t=tasks.find(x=>String(x.id)===String(id));if(!t)return;t.result=document.getElementById('result'+id).value;t.status=t.result.trim()?'Completada':'Pendiente';save()} function changeStatus(id,value){let t=tasks.find(x=>String(x.id)===String(id));if(t){t.status=value;save()}} function delTask(id){if(confirm('¿Eliminar esta tarea?')){tasks=tasks.filter(x=>String(x.id)!==String(id));save()}} function reportProject(id){let p=projects.find(x=>String(x.id)===String(id)),ts=tasks.filter(t=>String(t.projectId)===String(id));let prompt=`Elabora un informe consolidado del proyecto ${p.name}.\nObjetivo: ${p.objective}\nMemoria: ${memory}\n`;prompt+=ts.map(t=>`\nTAREA: ${t.name}\nAGENTE: ${t.agent}\nINSTRUCCIONES: ${t.description}\nRESULTADO: ${t.result||'Sin resultado'}\nESTADO: ${t.status}`).join('\n');prompt+='\nIdentifica conclusiones, contradicciones, riesgos y plan de acción. No inventes datos.';copyString(prompt)} function delProject(id){if(tasks.some(t=>String(t.projectId)===String(id)))return alert('El proyecto tiene tareas. Elimínalas primero.');if(confirm('¿Eliminar proyecto?')){projects=projects.filter(p=>String(p.id)!==String(id));save()}} function saveMemory(){memory=document.getElementById('memoria').value;save();alert('Memoria guardada.')} function render(){document.getElementById('npro').textContent=projects.length;document.getElementById('ntar').textContent=tasks.length;document.getElementById('npend').textContent=tasks.filter(t=>t.status!=='Completada').length;document.getElementById('nres').textContent=tasks.filter(t=>t.result&&t.result.trim()).length;document.getElementById('memoria').value=memory;document.getElementById('tpro').innerHTML=projects.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');document.getElementById('listaPro').innerHTML=projects.map(p=>`<div class="item"><strong>${esc(p.name)}</strong><p>${esc(p.objective)}</p><button onclick="reportProject('${esc(p.id)}')">Informe consolidado</button><button class="danger" onclick="delProject('${esc(p.id)}')">Eliminar</button></div>`).join('')||'No hay proyectos.';document.getElementById('listaTar').innerHTML=tasks.slice().reverse().map(t=>`<div class="item"><strong>${esc(t.name)}</strong><p>${esc(projectName(t.projectId))} · ${esc(t.agent)} · ${esc(t.date||'')}</p><label>Estado</label><select onchange="changeStatus('${esc(t.id)}',this.value)">${['Pendiente','En trabajo','Completada'].map(s=>`<option ${t.status===s?'selected':''}>${s}</option>`).join('')}</select><p>${esc(t.description)}</p><button onclick="sendPrompt('${esc(t.id)}')">Preparar instrucciones para Claude</button><label>Resultado de Claude</label><textarea id="result${esc(t.id)}" placeholder="Pega aquí la respuesta de Claude">${esc(t.result)}</textarea><button onclick="saveResult('${esc(t.id)}')">Guardar resultado</button><button class="danger" onclick="delTask('${esc(t.id)}')">Eliminar tarea</button></div>`).join('')||'No hay tareas.';document.getElementById('actividad').textContent=tasks.length?tasks.slice(-5).reverse().map(t=>t.agent+' · '+t.name+' · '+t.status).join(' | '):'Esperando nuevas tareas.'} function copyString(s){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(s).then(()=>alert('Copiado. Pégalo en Claude.')).catch(()=>prompt('Copia el texto:',s));else prompt('Copia el texto:',s)} function copyText(id){copyString(document.getElementById(id).value)} function exportData(){let data={tasks,projects,memory,version:'V7.1'};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nexus-copia-seguridad.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)} function importData(){let f=document.getElementById('backupFile').files[0];if(!f)return alert('Selecciona un JSON');let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.tasks)||!Array.isArray(d.projects))throw Error();tasks=d.tasks;projects=d.projects;memory=d.memory||'';save();alert('Copia restaurada.')}catch(e){alert('El archivo no parece una copia válida.')}};r.readAsText(f)} function loadXLSX(callback){if(window.XLSX)return callback();let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=callback;s.onerror=()=>alert('No se pudo cargar el lector Excel. Comprueba internet.');document.head.appendChild(s)} function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')} function findCol(keys,terms,exclude=[]){let valid=keys.filter(k=>!exclude.some(x=>norm(k).includes(norm(x))));let exact=valid.find(k=>terms.some(t=>norm(k)===norm(t)));return exact||valid.find(k=>terms.some(t=>norm(k).includes(norm(t))))} function num(v){if(typeof v==='number')return v;let s=String(v??'').trim().replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');let n=Number(s);return Number.isFinite(n)?n:0} function readExcelFile(file,callback){loadXLSX(()=>{let reader=new FileReader();reader.onload=e=>{try{let wb=XLSX.read(e.target.result,{type:'array',cellDates:true}),sheet=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(sheet,{defval:'',raw:true});if(!rows.length)throw Error('El archivo está vacío');callback(null,rows,Object.keys(rows[0]))}catch(err){callback(err)}};reader.readAsArrayBuffer(file)})} document.getElementById('stockFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;readExcelFile(f,(err,rows,headers)=>{if(err){alert('Error en archivo de stocks: '+err.message);return}stockRows=rows;stockHeaders=headers;document.getElementById('stockFileInfo').textContent=`Archivo cargado: ${f.name} · ${rows.length} filas · Columnas: ${headers.join(', ')}`})}); document.getElementById('salesFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;readExcelFile(f,(err,rows,headers)=>{if(err){alert('Error en archivo de ventas: '+err.message);return}salesRows=rows;salesHeaders=headers;document.getElementById('salesFileInfo').textContent=`Archivo cargado: ${f.name} · ${rows.length} filas · Columnas: ${headers.join(', ')}`})}); function dateISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')} function shiftMonths(date,months){let d=new Date(date);let day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()-months);let last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d} function setPeriod(months){let end=new Date(),start=shiftMonths(end,months);document.getElementById('dateEnd').value=dateISO(end);document.getElementById('dateStart').value=dateISO(start)} function quickPeriodChanged(){let v=document.getElementById('periodQuick').value;if(v!=='custom')setPeriod(Number(v))} function parseDate(v){if(v instanceof Date&&!isNaN(v))return new Date(v.getFullYear(),v.getMonth(),v.getDate());if(typeof v==='number'&&window.XLSX){let d=XLSX.SSF.parse_date_code(v);if(d)return new Date(d.y,d.m-1,d.d)}let s=String(v??'').trim();if(!s)return null;let m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(m)return new Date(Number(m[3]),Number(m[2])-1,Number(m[1]));let d=new Date(s);return isNaN(d)?null:new Date(d.getFullYear(),d.getMonth(),d.getDate())} function fmtDate(s){let d=parseDate(s);return d?d.toLocaleDateString('es-ES'):String(s)} function analizarCruce(){  if(!stockRows.length||!salesRows.length)return alert('Carga primero los dos archivos: stocks y ventas.');  let start=parseDate(document.getElementById('dateStart').value),end=parseDate(document.getElementById('dateEnd').value);  if(!start||!end||start>end)return alert('Revisa las fechas de inicio y fin.');  let sk=stockHeaders,vk=salesHeaders;  let sc=findCol(sk,['codigoarticulo','codigo','referencia','sku','articulo']),sa=findCol(sk,['stockactual','existencias','stockdisponible','stock'],['minimo','mínimo']),sm=findCol(sk,['stockminimo','minimo','stockmin']),sf=findCol(sk,['previsionsemanal','previsionventasemanales','ventasprevistassemanales','previsionventa','prevision'],['mensual']),sp=findCol(sk,['pedidocompra','comprapendiente','pendienterecibir','cantidadpendiente']);  let vc=findCol(vk,['codigoarticulo','codigo','referencia','sku','articulo']),vd=findCol(vk,['fechaventa','fecha','date']),vq=findCol(vk,['unidadesvendidas','cantidadvendida','unidades','cantidad','uds']);  if(!sc||!sa||!sm||!vc||!vd||!vq){let missing=[];if(!sc)missing.push('código en stocks');if(!sa)missing.push('stock actual');if(!sm)missing.push('stock mínimo');if(!vc)missing.push('código en ventas');if(!vd)missing.push('fecha de venta');if(!vq)missing.push('unidades vendidas');return alert('No se reconocen estas columnas: '+missing.join(', ')+'. Revisa los encabezados de ambos Excel.')}  let stockMap=new Map(),duplicates=[];  stockRows.forEach(r=>{let code=String(r[sc]??'').trim();if(!code)return;if(stockMap.has(code))duplicates.push(code);else stockMap.set(code,{code,desc:r[findCol(sk,['descripcion','nombre'])]||'',actual:num(r[sa]),minimum:num(r[sm]),weeklyForecast:sf?num(r[sf]):null,purchase:sp?num(r[sp]):0})});  let salesMap=new Map(),firstHalf=new Map(),secondHalf=new Map(),invalidDates=0,invalidCodes=0,linesInPeriod=0;  let totalDays=Math.max(1,Math.round((end-start)/86400000)+1),midpoint=new Date(start.getTime()+Math.floor(totalDays/2)*86400000);  salesRows.forEach(r=>{let code=String(r[vc]??'').trim(),date=parseDate(r[vd]),qty=num(r[vq]);if(!date){invalidDates++;return}if(date<start||date>end)return;linesInPeriod++;if(!code){invalidCodes++;return}salesMap.set(code,(salesMap.get(code)||0)+qty);let target=date<midpoint?firstHalf:secondHalf;target.set(code,(target.get(code)||0)+qty)});  let unknownCodes=[...salesMap.keys()].filter(c=>!stockMap.has(c));  let months=totalDays/30.4375,weeks=totalDays/7,halfDays=Math.floor(totalDays/2),recentDays=totalDays-halfDays;  analysisRows=[...stockMap.values()].map(s=>{let sold=salesMap.get(s.code)||0,weekly=sold/weeks,monthly=sold/months,projected=s.actual+s.purchase,coverage=weekly>0?projected/weekly:null,prev=firstHalf.get(s.code)||0,recent=secondHalf.get(s.code)||0,prevRate=prev/Math.max(1,halfDays),recentRate=recent/Math.max(1,recentDays),trend;if(totalDays<28)trend='PERIODO CORTO';else if(prev===0&&recent===0)trend='SIN VENTAS';else if(prev===0&&recent>0)trend='CRECIENDO';else{let change=(recentRate-prevRate)/prevRate;trend=change>0.15?'CRECIENDO':change< -0.15?'DISMINUYENDO':'ESTABLE'}let status;if(projected<s.minimum)status='CRÍTICO';else if(weekly>0&&projected<s.minimum+weekly)status='RIESGO';else if(sold===0)status='SIN VENTAS';else if(projected>Math.max(s.minimum*3,weekly*26))status='EXCESO';else status='CORRECTO';return {...s,sold,weekly,monthly,projected,coverage,trend,prev,recent,status}});  analysisRows.sort((a,b)=>{let rank={CRÍTICO:0,RIESGO:1,EXCESO:2,'SIN VENTAS':3,CORRECTO:4};return rank[a.status]-rank[b.status]});  salesPeriod={start:dateISO(start),end:dateISO(end)};analysisMeta={months,weeks,totalDays,linesInPeriod,invalidDates,invalidCodes,unknownCodes,duplicates,stockCount:stockMap.size,forecastColumn:sf||'No detectada'};  let counts={};analysisRows.forEach(r=>counts[r.status]=(counts[r.status]||0)+1);  stockSummary=analysisRows.map(r=>`${r.code} | ${r.desc} | stock actual ${r.actual} | mínimo ${r.minimum} | previsión semanal de referencia ${r.weeklyForecast===null?'no informada':r.weeklyForecast} (no extrapolar) | pedido pendiente ${r.purchase} | stock incluyendo pedido ${r.projected} | ventas periodo ${r.sold} | media semanal ${r.weekly.toFixed(2)} | media mensual ${r.monthly.toFixed(2)} | tendencia ${r.trend} | cobertura ${r.coverage===null?'sin ventas':r.coverage.toFixed(2)+' semanas'} | estado ${r.status}`).join('\n');  document.getElementById('stockInfo').innerHTML=`<b>${analysisRows.length}</b> artículos analizados · Periodo ${fmtDate(start)} a ${fmtDate(end)} · ${linesInPeriod} líneas de venta · Media calculada sobre ${weeks.toFixed(1)} semanas<br><span style="color:var(--red)">Críticos: ${counts.CRÍTICO||0}</span> · <span style="color:var(--orange)">Riesgo: ${counts.RIESGO||0}</span> · <span style="color:var(--green)">Correctos: ${counts.CORRECTO||0}</span> · Sin ventas: ${counts['SIN VENTAS']||0} · Exceso: ${counts.EXCESO||0}`;  let warnings=[];if(duplicates.length)warnings.push('Códigos duplicados en archivo de stocks: '+[...new Set(duplicates)].slice(0,10).join(', '));if(unknownCodes.length)warnings.push('Códigos vendidos que no aparecen en stocks: '+unknownCodes.length);if(invalidDates)warnings.push('Filas descartadas por fecha no reconocida: '+invalidDates);if(invalidCodes)warnings.push('Filas sin código de artículo: '+invalidCodes);if(!sf)warnings.push('No se ha detectado una columna de previsión semanal; se continúa sin ese dato.');  if(warnings.length)document.getElementById('stockInfo').innerHTML+='<div class="alert">'+warnings.map(esc).join('<br>')+'</div>';  let view=analysisRows.slice(0,150);  document.getElementById('stockResultados').innerHTML=`<div class="tableWrap"><table><thead><tr><th>Código</th><th>Stock</th><th>Mín.</th><th>Ventas</th><th>Media/sem.</th><th>Cobertura</th><th>Tendencia</th><th>Estado</th></tr></thead><tbody>${view.map(r=>`<tr><td>${esc(r.code)}</td><td>${r.actual}</td><td>${r.minimum}</td><td>${r.sold}</td><td>${r.weekly.toFixed(1)}</td><td>${r.coverage===null?'—':r.coverage.toFixed(1)+' sem.'}</td><td>${r.trend}</td><td>${r.status}</td></tr>`).join('')}</tbody></table></div><p class="small">Se muestran hasta 150 referencias. El informe exportable contiene todas. La cobertura se expresa en semanas y considera stock actual más pedido pendiente informado.</p>`;  let top=analysisRows.slice().sort((a,b)=>b.sold-a.sold).slice(0,100),bottom=analysisRows.slice().sort((a,b)=>a.sold-b.sold).slice(0,100);  document.getElementById('rankingResultados').innerHTML=`<h3>Top 100 más vendidos</h3><div class="tableWrap"><table><thead><tr><th>#</th><th>Código</th><th>Descripción</th><th>Unidades</th></tr></thead><tbody>${top.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.code)}</td><td>${esc(r.desc)}</td><td>${r.sold}</td></tr>`).join('')}</tbody></table></div><h3 style="margin-top:18px">Top 100 menos vendidos (incluye artículos sin ventas)</h3><div class="tableWrap"><table><thead><tr><th>#</th><th>Código</th><th>Descripción</th><th>Unidades</th></tr></thead><tbody>${bottom.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.code)}</td><td>${esc(r.desc)}</td><td>${r.sold}</td></tr>`).join('')}</tbody></table></div>`;  document.getElementById('stockState').textContent='● DOS ARCHIVOS ANALIZADOS';document.getElementById('stockState').className=(counts.CRÍTICO||counts.RIESGO)?'status alert':'status'; } function promptStock(){if(!analysisRows.length)return alert('Carga los dos archivos y analiza primero.');let top=analysisRows.slice().sort((a,b)=>b.sold-a.sold).slice(0,100),bottom=analysisRows.slice().sort((a,b)=>a.sold-b.sold).slice(0,100);document.getElementById('stockPrompt').value=`Actúa como responsable experto de planificación de inventario, aprovisionamiento y análisis de ventas.\nPeriodo analizado: ${salesPeriod.start} a ${salesPeriod.end} (${analysisMeta.months.toFixed(2)} meses; ${analysisMeta.weeks.toFixed(1)} semanas).\nSe han cruzado los archivos por código de artículo. Las ventas se han agregado por código a partir de líneas individuales fechadas.\n\nCRITERIOS IMPORTANTES:\n- La demanda estimada se calcula exclusivamente a partir del histórico real de ventas del periodo seleccionado.\n- Se facilita media semanal y mensual, además de una señal de tendencia comparando las dos mitades del periodo.\n- La previsión semanal del maestro es un dato de referencia; NO la extrapoles, multipliques ni la utilices como base de la demanda futura.\n- El pedido pendiente se suma al stock actual únicamente como cantidad declarada pendiente de recepción. Comprueba esta interpretación antes de recomendar compras.\n- No calcules una cantidad definitiva de compra sin plazo de entrega, stock de seguridad y política de cobertura.\n\nDATOS DE INVENTARIO Y VENTAS:\n${stockSummary}\n\nCódigos vendidos sin correspondencia en el maestro de stocks: ${analysisMeta.unknownCodes.join(', ')||'Ninguno'}.\nCódigos duplicados en stocks: ${[...new Set(analysisMeta.duplicates)].join(', ')||'Ninguno'}.\nColumna de previsión semanal detectada: ${analysisMeta.forecastColumn}.\n\nRealiza:\n1. Diagnóstico de artículos críticos, en riesgo, correctos, sin ventas y con posible exceso.\n2. Estimación de demanda futura basada en media histórica semanal y mensual; explica las limitaciones.\n3. Análisis de tendencia creciente, estable o decreciente por artículo.\n4. Recomendaciones de reposición priorizadas, diferenciando stock físico y pedidos pendientes.\n5. Top 100 más vendidos y Top 100 menos vendidos.\n6. Listado específico de artículos sin ventas durante el periodo.\n7. Riesgos de obsolescencia y exceso de inventario.\n8. Datos adicionales necesarios para calcular cantidades y fechas de compra fiables.\nNo inventes plazos de entrega, costes, stock de seguridad ni datos que no estén en el archivo. Explica los criterios y las limitaciones.`;  alert('Informe preparado. Cópialo y pégalo en Claude.')} function exportStockExcel(){if(!analysisRows.length)return alert('Realiza primero el análisis.');loadXLSX(()=>{let wb=XLSX.utils.book_new();let detail=analysisRows.map(r=>({'Código':r.code,'Descripción':r.desc,'Stock actual':r.actual,'Stock mínimo':r.minimum,'Previsión semanal (referencia, no extrapolar)':r.weeklyForecast===null?'':r.weeklyForecast,'Pedido pendiente':r.purchase,'Stock actual + pedido':r.projected,'Ventas periodo':r.sold,'Media semanal histórica':Number(r.weekly.toFixed(2)),'Media mensual histórica':Number(r.monthly.toFixed(2)),'Tendencia':r.trend,'Cobertura semanas':r.coverage===null?'Sin ventas':Number(r.coverage.toFixed(2)),'Estado':r.status}));let rankings=analysisRows.slice().sort((a,b)=>b.sold-a.sold).map((r,i)=>({'Puesto':i+1,'Código':r.code,'Descripción':r.desc,'Unidades vendidas':r.sold}));let least=analysisRows.slice().sort((a,b)=>a.sold-b.sold).map((r,i)=>({'Puesto':i+1,'Código':r.code,'Descripción':r.desc,'Unidades vendidas':r.sold}));XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(detail),'Inventario');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rankings.slice(0,100)),'Top 100 ventas');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(least.slice(0,100)),'Top 100 menos ventas');XLSX.writeFile(wb,'NEXUS_informe_stock_ventas.xlsx')})} function printStockReport(){if(!analysisRows.length)return alert('Realiza primero el análisis.');let html=document.getElementById('stockResultados').innerHTML+document.getElementById('rankingResultados').innerHTML;let w=window.open('','_blank');if(!w)return alert('Safari ha bloqueado la ventana. Permite ventanas emergentes o usa el informe Excel.');w.document.write(`<html><head><title>Informe NEXUS</title><style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:20px}td,th{border-bottom:1px solid #ccc;padding:5px;text-align:left}h2,h3{margin-top:20px}</style></head><body><h1>Informe de inventario y ventas</h1><p>Periodo: ${salesPeriod.start} a ${salesPeriod.end}</p>${html}</body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),500)} function prepararEmail(){if(!analysisRows.length)return alert('Realiza primero el análisis');let email=document.getElementById('emailDestino').value;let critical=analysisRows.filter(r=>r.status==='CRÍTICO'||r.status==='RIESGO');document.getElementById('emailTexto').value=`Para: ${email||'[destinatario]'}\nAsunto: Alertas de inventario – Nabuteck\nPeriodo de ventas: ${salesPeriod.start} a ${salesPeriod.end}\n\nReferencias críticas o en riesgo: ${critical.length}\n\n${critical.map(r=>`${r.code} ${r.desc}: stock ${r.actual}, mínimo ${r.minimum}, pedido pendiente ${r.purchase}, media semanal ${r.weekly.toFixed(2)}, cobertura ${r.coverage===null?'sin ventas':r.coverage.toFixed(1)+' semanas'}, tendencia ${r.trend}, estado ${r.status}`).join('\n')}\n\nRevisar las referencias indicadas y confirmar los pedidos pendientes antes de emitir nuevas compras.`} let today=new Date();document.getElementById('dateEnd').value=dateISO(today);setPeriod(3);render(); </script>
+
+<style>
+#payrollNav{border-color:#9c7a32;background:linear-gradient(120deg,#30270f,#15233c);color:#ffe3a0}
+#payroll .payHero{background:linear-gradient(110deg,#211b0d,#111d35 70%,#29200e);border:1px solid #9c7a32}
+#payroll .payGold{color:#f3ce72}
+#payroll .payCard{background:linear-gradient(145deg,#191d2b,#0a1426);border:1px solid #80652d;border-radius:12px;padding:13px;margin:10px 0}
+#payroll .payStatus{font-size:11px;padding:8px;border-radius:8px;background:#182a25;color:#8ef0c2}
+#payroll .payWarn{background:#382b14;color:#ffdc8a;border-left:3px solid #d5a83e;padding:10px;font-size:11px;line-height:1.5}
+#payroll .payLocked{border:1px solid #a78336;background:#171b28;padding:15px;border-radius:12px;margin:12px 0}
+#payroll button{border-color:#98752f;background:linear-gradient(120deg,#59451b,#172b49)}
+</style>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const nav=document.querySelector('nav');
+if(!nav||$('payroll'))return;
+
+const b=document.createElement('button');
+b.id='payrollNav';
+b.textContent='🔐 Nóminas';
+b.onclick=()=>go('payroll',b);
+nav.appendChild(b);
+
+const station=document.createElement('div');
+station.className='station';
+station.innerHTML='<div class="avatar">💼</div><h3>05 · NEXUS PAYROLL</h3><div class="screen"></div><p>Nóminas · Personal · Incidencias · Pagos</p><span class="status warn">● BÓVEDA LOCAL</span>';
+station.onclick=()=>goPayroll();
+$('inicio').querySelector('.officeGrid').appendChild(station);
+
+const sec=document.createElement('section');
+sec.id='payroll';
+sec.hidden=true;
+sec.innerHTML=`
+<div class="hero payHero">
+<div class="live payGold">● AGENT 05 / PRIVATE LOCAL VAULT</div>
+<h2>NEXUS PAYROLL MANAGER</h2>
+<p>Gestión de nóminas y control de personal · Procesamiento local cifrado</p>
+</div>
+
+<div class="payCard">
+<h2 class="payGold">🔐 Seguridad y bóveda privada</h2>
+<div id="payLockState" class="payStatus">Bóveda no configurada.</div>
+
+<div id="paySetup" class="payLocked">
+<h3>Crear bóveda privada</h3>
+<label>Contraseña maestra (mínimo 12 caracteres)</label>
+<input id="payNewPass" type="password" autocomplete="new-password">
+<label>Repetir contraseña</label>
+<input id="payNewPass2" type="password" autocomplete="new-password">
+<button onclick="paySetupVault()">Crear bóveda cifrada</button>
+</div>
+
+<div id="payUnlock" class="payLocked" hidden>
+<h3>Desbloquear bóveda</h3>
+<label>Contraseña maestra</label>
+<input id="payPass" type="password" autocomplete="current-password">
+<button onclick="payUnlockVault()">Desbloquear</button>
+</div>
+
+<div id="payInside" hidden>
+<div class="payStatus">Bóveda desbloqueada en este dispositivo.</div>
+<button onclick="payLockVault()">Bloquear ahora</button>
+</div>
+
+<p class="small">Cifrado AES-256-GCM con clave derivada mediante PBKDF2. La contraseña no se guarda. Los documentos se cifran antes de persistir en IndexedDB.</p>
+</div>
+
+<div id="payWorkspace" hidden>
+<div class="payCard">
+<h2 class="payGold">01 · Recepción de nóminas</h2>
+<label>Periodo de nómina</label>
+<input id="payPeriod" type="month">
+<label>Documentos recibidos de la gestoría (PDF, Excel o CSV)</label>
+<input id="payFiles" type="file" multiple accept=".pdf,.xlsx,.xls,.csv">
+<button onclick="payStoreFiles()">Cifrar y guardar documentos</button>
+<div id="payFileList" class="small">No hay documentos registrados.</div>
+</div>
+
+<div class="payCard">
+<h2 class="payGold">02 · Excel maestro de personal</h2>
+<p class="small">Vacaciones, bajas, permisos y horas extras. El original no se modifica.</p>
+<input id="payMaster" type="file" accept=".xlsx,.xls,.csv">
+<button onclick="payStoreMaster()">Cifrar y guardar Excel maestro</button>
+</div>
+
+<div class="payCard">
+<h2 class="payGold">03 · Control y revisión</h2>
+<p class="small">Pendiente de implementar: lectura estructurada de nóminas, cruce con incidencias y detección de diferencias.</p>
+<div class="payWarn">Esta versión almacena documentos cifrados, pero todavía no interpreta su contenido ni calcula nóminas.</div>
+</div>
+
+<div class="payCard">
+<h2 class="payGold">04 · Pagos y remesas SEPA</h2>
+<p class="small">Generación pendiente de validar el formato bancario. Ningún pago se ejecutará automáticamente. La autorización final será humana.</p>
+</div>
+
+<div class="payCard">
+<h2 class="payGold">05 · Histórico y cierres mensuales</h2>
+<button onclick="payListVault()">Actualizar documentos guardados</button>
+<div id="payVaultList" class="small">Bóveda local sin consultar.</div>
+<button class="danger" onclick="payDeleteAll()">Eliminar todos los documentos cifrados</button>
+</div>
+</div>
+
+<div class="payCard">
+<h2 class="payGold">Política de privacidad</h2>
+<ul class="small">
+<li>Los archivos no se envían a Claude, GitHub ni servicios externos.</li>
+<li>El contenido se cifra localmente antes de guardarse en IndexedDB.</li>
+<li>La contraseña no puede recuperarse.</li>
+<li>Los datos solo están disponibles en este navegador y dispositivo.</li>
+<li>No hay sincronización automática.</li>
+</ul>
+<div class="payWarn">GitHub Pages publica el código de la aplicación. Nunca guardes nóminas, DNI, IBAN ni contraseñas en el repositorio.</div>
+</div>`;
+
+$('inicio').querySelector('.office').after(sec);
+
+window.goPayroll=()=>{
+go('payroll',b);
+payRenderLock();
+};
+
+const DB='nexus_payroll_vault_v1';
+const META='nexus_payroll_crypto_meta';
+let key=null;
+let unlocked=false;
+let idle=null;
+const enc=new TextEncoder();
+const dec=new TextDecoder();
+
+function b64(buf){
+let a=new Uint8Array(buf),s='';
+for(let i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);
+return btoa(s);
+}
+
+function unb64(s){
+let x=atob(s),a=new Uint8Array(x.length);
+for(let i=0;i<x.length;i++)a[i]=x.charCodeAt(i);
+return a;
+}
+
+function dbOpen(){
+return new Promise((resolve,reject)=>{
+let r=indexedDB.open(DB,1);
+r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});
+r.onsuccess=()=>resolve(r.result);
+r.onerror=()=>reject(r.error);
+});
+}
+
+async function derive(pass,salt){
+let material=await crypto.subtle.importKey(
+'raw',enc.encode(pass),'PBKDF2',false,['deriveKey']
+);
+return crypto.subtle.deriveKey(
+{name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},
+material,
+{name:'AES-GCM',length:256},
+false,['encrypt','decrypt']
+);
+}
+
+async function metaGet(){
+return JSON.parse(localStorage.getItem(META)||'null');
+}
+
+async function metaSet(v){
+localStorage.setItem(META,JSON.stringify(v));
+}
+
+async function encryptBytes(bytes){
+let iv=crypto.getRandomValues(new Uint8Array(12));
+let cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes);
+return {iv:b64(iv),cipher:b64(cipher)};
+}
+
+async function decryptBytes(record){
+return crypto.subtle.decrypt(
+{name:'AES-GCM',iv:unb64(record.iv)},
+key,
+unb64(record.cipher)
+);
+}
+
+function payRenderLock(){
+let meta=localStorage.getItem(META);
+$('paySetup').hidden=!!meta;
+$('payUnlock').hidden=!meta;
+$('payInside').hidden=!unlocked;
+$('payWorkspace').hidden=!unlocked;
+$('payLockState').textContent=meta?
+(unlocked?'Bóveda desbloqueada.':'Bóveda configurada y bloqueada.'):
+'Bóveda no configurada.';
+}
+
+window.paySetupVault=async()=>{
+try{
+if(!window.isSecureContext||!crypto?.subtle)
+throw Error('Se requiere HTTPS y Web Crypto.');
+let p=$('payNewPass').value;
+if(p.length<12)throw Error('La contraseña debe tener al menos 12 caracteres.');
+if(p!==$('payNewPass2').value)throw Error('Las contraseñas no coinciden.');
+if(localStorage.getItem(META))throw Error('La bóveda ya está configurada.');
+
+let salt=crypto.getRandomValues(new Uint8Array(16));
+key=await derive(p,salt);
+let check=await encryptBytes(enc.encode('NEXUS-PAYROLL-VAULT-OK'));
+await metaSet({salt:b64(salt),check});
+
+unlocked=true;
+$('payNewPass').value='';
+$('payNewPass2').value='';
+payStartIdle();
+payRenderLock();
+alert('Bóveda creada. Guarda la contraseña en un gestor seguro.');
+}catch(e){alert(e.message||'No se pudo crear la bóveda.');}
+};
+
+window.payUnlockVault=async()=>{
+try{
+let m=await metaGet();
+if(!m)throw Error('No existe una bóveda configurada.');
+let p=$('payPass').value;
+if(!p)throw Error('Introduce la contraseña.');
+key=await derive(p,unb64(m.salt));
+let plain=await decryptBytes(m.check);
+if(dec.decode(plain)!=='NEXUS-PAYROLL-VAULT-OK')
+throw Error('Contraseña incorrecta.');
+unlocked=true;
+$('payPass').value='';
+payStartIdle();
+payRenderLock();
+await payListVault();
+}catch(e){
+key=null;
+unlocked=false;
+alert(e.message||'No se pudo desbloquear.');
+payRenderLock();
+}
+};
+
+function payStartIdle(){
+clearTimeout(idle);
+const reset=()=>{
+if(unlocked){
+clearTimeout(idle);
+idle=setTimeout(()=>payLockVault(),5*60*1000);
+}
+};
+['click','touchstart','keydown'].forEach(ev=>
+document.addEventListener(ev,reset,{passive:true})
+);
+reset();
+}
+
+window.payLockVault=()=>{
+clearTimeout(idle);
+key=null;
+unlocked=false;
+payRenderLock();
+};
+
+async function storeFile(file,period,kind){
+if(!unlocked||!key)throw Error('Desbloquea primero la bóveda.');
+let bytes=await file.arrayBuffer();
+let sealed=await encryptBytes(bytes);
+let record={
+id:crypto.randomUUID(),
+name:file.name,
+size:file.size,
+type:file.type||'application/octet-stream',
+period,kind,
+created:new Date().toISOString(),
+...sealed
+};
+let db=await dbOpen();
+await new Promise((res,rej)=>{
+let tx=db.transaction('files','readwrite');
+tx.objectStore('files').add(record);
+tx.oncomplete=res;
+tx.onerror=()=>rej(tx.error);
+});
+db.close();
+}
+
+window.payStoreFiles=async()=>{
+try{
+if(!$('payPeriod').value)throw Error('Selecciona el periodo.');
+let files=[...$('payFiles').files];
+if(!files.length)throw Error('Selecciona documentos.');
+for(let f of files)await storeFile(f,$('payPeriod').value,'nomina');
+$('payFiles').value='';
+$('payFileList').textContent=files.length+' documento(s) cifrado(s) y guardado(s).';
+await payListVault();
+}catch(e){alert(e.message||'Error al guardar.');}
+};
+
+window.payStoreMaster=async()=>{
+try{
+let f=$('payMaster').files[0];
+if(!f)throw Error('Selecciona el Excel maestro.');
+await storeFile(f,'maestro-personal','personal');
+$('payMaster').value='';
+alert('Excel maestro cifrado y guardado localmente.');
+await payListVault();
+}catch(e){alert(e.message||'Error al guardar.');}
+};
+
+window.payListVault=async()=>{
+if(!unlocked)return;
+let db=await dbOpen();
+let rows=await new Promise((res,rej)=>{
+let r=db.transaction('files').objectStore('files').getAll();
+r.onsuccess=()=>res(r.result);
+r.onerror=()=>rej(r.error);
+});
+db.close();
+$('payVaultList').innerHTML=rows.length?
+rows.map(x=>`<div class="item"><strong>${esc(x.name)}</strong><p>${esc(x.kind)} · ${esc(x.period)} · ${(x.size/1024).toFixed(1)} KB · ${new Date(x.created).toLocaleString('es-ES')}</p></div>`).join(''):
+'La bóveda está vacía.';
+};
+
+window.payDeleteAll=async()=>{
+if(!unlocked||!confirm('¿Eliminar permanentemente todos los documentos cifrados?'))return;
+let db=await dbOpen();
+await new Promise((res,rej)=>{
+let tx=db.transaction('files','readwrite');
+tx.objectStore('files').clear();
+tx.oncomplete=res;
+tx.onerror=()=>rej(tx.error);
+});
+db.close();
+await payListVault();
+};
+
+payRenderLock();
+})();
+</script>
+
+</body></html>
